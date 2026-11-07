@@ -1,15 +1,24 @@
 """
 Illustrative example uses for the contrail ice crystal number parameterization
 of hydrogen-combustion aircraft (Zink et al., 2026, Part 3). Run directly to
-print each example's results; expected output is shown in comments for reference.
+print each example's results and check them against the documented values.
 """
 
 import numpy as np
 from NiceParameterization import (NumberIceParticles_SingleAerosolPopulation,
                                   NumberIceParticles_MultipleAerosolPopulations)
 
+
+def check_against_documented(label, result, expected):
+    """
+    Assert that the computed values match the documented output of an example.
+    The documented values have three significant figures, so a relative tolerance
+    of 1 % is used: it allows for the rounding and still catches real changes.
+    """
+    np.testing.assert_allclose(np.ravel(result), expected, rtol=1e-2, atol=0, err_msg=label)
+
 # -----------------------------------------------------------------------------
-# Common setup: four standard‑atmosphere (ISA) conditions at different
+# Common setup: four standard-atmosphere (ISA) conditions at different
 # flight levels. They were chosen so that every decision branch of the
 # flow chart (Fig. A1) is exercised:
 #   234.85 K  -> ClassificationNet is called (230 K < Ta <= 235 K)
@@ -41,8 +50,9 @@ nr_engines = 4 # number of engines
 # =============================================================================
 # EXAMPLE 1 — Reference engine, geometry/speed input mode, only FullNet
 # =============================================================================
-# Purpose: baseline call with the reference engine of Table 1, where no
-#   scaling is required (the geometry matches the reference values exactly).
+# Purpose: baseline call with the reference engine of Table 1 (radius_exit = 0.5 m,
+#   speed_jet_exit = 230 m/s, speed_aircraft = 250 m/s). These are the reference
+#   values, so all scaling factors are 1 and the result is the reference result.
 Nice_reference_geom = NumberIceParticles_SingleAerosolPopulation(
     Temp_amb, pr_amb, RHice_amb, numberptc, hygrosc, rad_dry,
     radius_exit=radius_exit, speed_jet_exit=speed_jet_exit,
@@ -50,15 +60,15 @@ Nice_reference_geom = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 1 (reference engine, geometry/speed mode, only FullNet):",
       [f"{v:.2e}" for v in Nice_reference_geom.flatten()])
-# Output: 
-# ['0.00e+00', '3.44e+11', '5.05e+11', '6.94e+11'] # m^-1
+check_against_documented("Example 1", Nice_reference_geom, [0.0, 3.44e11, 5.05e11, 6.94e11])
 
 
 # =============================================================================
-# EXAMPLE 2 — Reference engine, fuel‑consumption input mode (same conditions)
+# EXAMPLE 2 — Reference engine, fuel-consumption input mode (same conditions)
 # =============================================================================
 # Purpose: show that the two allowed input modes give the same result for
-#   the reference engine. The fuel‑consumption values were derived from Eq.(10)
+#   the reference engine, which is described here by its total fuel consumption
+#   instead of its geometry. The fuel-consumption values were derived from Eq.(10)
 #   in Bier et al. (2024) so they match the reference geometry exactly.
 fuel_consumption_tot = (
     np.array([0.00153177, 0.00138224, 0.00117832, 0.00105535])
@@ -70,8 +80,7 @@ Nice_reference_fuel = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 2 (reference engine, fuel-consumption mode, only FullNet):",
       [f"{v:.2e}" for v in Nice_reference_fuel.flatten()])
-# Output (same as in Example 1): 
-# ['0.00e+00', '3.44e+11', '5.05e+11', '6.94e+11'] 
+check_against_documented("Example 2", Nice_reference_fuel, [0.0, 3.44e11, 5.05e11, 6.94e11])
 
 
 # =============================================================================
@@ -89,17 +98,17 @@ Nice_reduced_net = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=True)
 print("Example 3 (reference engine, ReducedNet instead of FullNet):",
       [f"{v:.2e}" for v in Nice_reduced_net.flatten()])
-# Output (differs from Example 1 and 2 due to different fitting errors of FullNet
-# and ReducedNet):
-# ['0.00e+00', '3.44e+11', '5.11e+11', '7.34e+11']    
+# Differs from Examples 1 and 2 because FullNet and ReducedNet have different
+# fitting errors.
+check_against_documented("Example 3", Nice_reduced_net, [0.0, 3.44e11, 5.11e11, 7.34e11])
 
 
 # =============================================================================
-# EXAMPLE 4a — Smaller engine, fuel‑consumption mode (pure linear scaling)
+# EXAMPLE 4a — Smaller engine, fuel-consumption mode (pure linear scaling)
 # =============================================================================
-# Purpose: model a smaller engine by assuming half the core‑exit radius
+# Purpose: model a smaller engine by assuming half the core-exit radius
 #   (-> exit area/4) and correspondingly dividing the total fuel consumption
-#   by 4. In fuel‑consumption mode the dilution scaling s_dil is set to unity. 
+#   by 4. In fuel-consumption mode the dilution scaling s_dil is set to unity. 
 #   Only the geometric factor s_E_hat^2 is set to 1/4 (Eq. 22), and the ice crystal 
 #   number scales by this factor.
 fuel_consumption_tot_smallengine = fuel_consumption_tot / 4
@@ -110,16 +119,15 @@ Nice_small_engine_fuel = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 4a (small engine, fuel-consumption mode):",
       [f"{v:.2e}" for v in Nice_small_engine_fuel.flatten()])
-# Output:
-# ['0.00e+00', '8.59e+10', '1.26e+11', '1.73e+11']
+check_against_documented("Example 4a", Nice_small_engine_fuel, [0.0, 8.59e10, 1.26e11, 1.73e11])
 
 
 # =============================================================================
 # EXAMPLE 4b — Smaller engine, geometry/speed input mode (advanced dilution scaling)
 # =============================================================================
-# Purpose: halve the core‑exit radius and use the geometry/speed input mode. 
+# Purpose: halve the core-exit radius and use the geometry/speed input mode. 
 #   Now the advanced dilution scaling (Eq. 19) is applied.
-#   The scaling is non‑linear, so the result is NOT simply Nice_ref/4.
+#   The scaling is non-linear, so the result is NOT simply Nice_ref/4.
 #   Smaller engine produces relatively MORE ice crystals than the
 #   linear scaling would predict.
 radius_exit_smallengine = radius_exit / 2
@@ -130,16 +138,15 @@ Nice_small_engine_geom = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 4b (small engine, geometry/speed mode):",
       [f"{v:.2e}" for v in Nice_small_engine_geom.flatten()])
-# Output: 
-# ['0.00e+00', '1.18e+11', '2.01e+11', '2.94e+11']
+check_against_documented("Example 4b", Nice_small_engine_geom, [0.0, 1.18e11, 2.01e11, 2.94e11])
 
 
 # =============================================================================
 # EXAMPLE 5 — Multiple aerosol populations (Eq. 16, weighted mean)
 # =============================================================================
-# Purpose: demonstrate the multi‑population path.
+# Purpose: demonstrate the multi-population path.
 #   Use three populations per sample, each differing in number concentration,
-#   hygroscopicity and geometric mean dry radius.s
+#   hygroscopicity and geometric mean dry radius.
 
 # shape (nr_samples, nr_populations) = (4, 3)
 # np.tile(...) repeats the same three populations for each row.
@@ -154,5 +161,4 @@ Nice_multi_population = NumberIceParticles_MultipleAerosolPopulations(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 5 (three populations):",
       [f"{v:.2e}" for v in Nice_multi_population.flatten()])
-# Output:
-# ['0.00e+00', '2.15e+11', '4.14e+11', '5.94e+11']
+check_against_documented("Example 5", Nice_multi_population, [0.0, 2.15e11, 4.14e11, 5.94e11])
