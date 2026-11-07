@@ -1,11 +1,6 @@
 """
-Shared test setup.
-
-NiceParameterization.py loads its weight and scale files at import time from the
-relative path './WeightsAndScales/'. The tests therefore switch to the repository
-root before the module is imported, so they can be run from any directory.
+Shared test setup: makes the repository root importable and provides fixtures.
 """
-import os
 import sys
 from pathlib import Path
 
@@ -13,7 +8,6 @@ import numpy as np
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-os.chdir(REPO_ROOT)
 sys.path.insert(0, str(REPO_ROOT))
 
 import NiceParameterization as nice  # noqa: E402

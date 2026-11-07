@@ -4,7 +4,7 @@ import pytest
 
 import NiceParameterization as nice
 
-WEIGHTS_DIR = nice.path_ref  # './WeightsAndScales/' relative to the repo root (set in conftest)
+WEIGHTS_DIR = nice.path_ref  # absolute path to WeightsAndScales/, next to NiceParameterization.py
 
 
 # ---------------------------------------------------------------------------
@@ -158,7 +158,7 @@ def test_hybrid_transform_is_linear_far_above_ycrit():
 
 
 def test_hybrid_reference_scales_with_ycrit():
-    # Changing Y_crit only shifts the log-regime argument, so the transform stays monotone.
+    # The inverse interpolation needs a monotone transform for any Y_crit, not just the default.
     for Y_crit in (1e9, 1e10, 1e11):
         _, Y_trans_ref = nice.HybridCoordinates_ref(Y_crit=Y_crit, alpha=5)
         assert np.all(np.diff(Y_trans_ref) > 0)
