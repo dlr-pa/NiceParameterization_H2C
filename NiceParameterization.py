@@ -7,6 +7,7 @@ Based on:
   hydrogen combustion - Part 3: A neural-network-based parameterization of
   ice crystal number" 
 """
+import os
 import numpy as np
 
 def read_weights(filepath):
@@ -109,7 +110,9 @@ def HybridCoordinates_ref(Y_crit=1e10, alpha=5):
     
     sigmoid = logistic_function(Y_ref_scaled, x0=1, alpha=alpha)
     
-    # ensure steady and differententable transition for alpha-->infinity
+    # ensure steady and differentiable transition for alpha-->infinity:
+    # the linear branch a*Y_scaled + b is chosen so that it equals log10(Y_scaled)
+    # (value and slope) at Y_scaled = 1, i.e. at the transition point
     a = 1/np.log(10)
     b = -a
     
@@ -119,7 +122,8 @@ def HybridCoordinates_ref(Y_crit=1e10, alpha=5):
 
 
 # Loading all network parameters and reference vectors (module level)
-path_ref = './WeightsAndScales/'
+# Paths are resolved relative to this file, so the module works from any working directory.
+path_ref = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'WeightsAndScales') + os.sep
 
 # ReducedNet 
 weights_HL_redParams, bias_HL_redParams = read_weights(path_ref + 'weights_HiddenLayer_redParams.dat')
@@ -154,6 +158,9 @@ def NumberIceParticles_BASE(X):
     :rtype: np.ndarray of shape (nr_samples, 1)
     """
     
+    # work on a copy so the caller's array is not modified by the log-scaling below
+    X = np.array(X, dtype=np.float64, copy=True)
+
     # ReducedNet
     if X.shape[1]==weights_HL_redParams.shape[0]:
         weights_HL = weights_HL_redParams
@@ -231,6 +238,9 @@ def Classification(X):
     mean_input = mean_input_classification
     std_input = std_input_classification
     
+    # work on a copy so the caller's array is not modified by the log-scaling below
+    X = np.array(X, dtype=np.float64, copy=True)
+
     # logscaling (Eq. 3)
     X[:, 3] = np.log10(X[:, 3])  # numberptc
     X[:, 4] = np.log10(X[:, 4])  # hygrosc
@@ -315,6 +325,20 @@ def check_extrapolation(Temp_amb, pr_amb, RHice_amb, numberptc, hygrosc, rad_dry
 
 
 
+def _check_optional_input_shape(name, value, nr_samples):
+    """
+    Raise ValueError if an optional input is neither a scalar nor of shape (nr_samples, 1).
+    Without this check a wrongly shaped array could broadcast silently into the result.
+    """
+    if value is None:
+        return
+    shape = np.shape(value)
+    if shape != () and shape != (nr_samples, 1):
+        raise ValueError(
+            f"'{name}' must be a scalar or have shape ({nr_samples}, 1), got {shape}."
+        )
+
+
 def NumberIceParticles_SingleAerosolPopulation(Temp_amb, pr_amb, RHice_amb, numberptc, hygrosc, rad_dry,
                                                radius_exit=None, speed_jet_exit=None, speed_aircraft=None,
                                                fuel_consumption_tot=None, effi=0.4, nr_engines=4,
@@ -338,7 +362,7 @@ def NumberIceParticles_SingleAerosolPopulation(Temp_amb, pr_amb, RHice_amb, numb
     :param pr_amb: ambient pressure / Pa
     :type pr_amb: np.array of shape (nr_samples, 1)
     
-    :param RHice_amb: ambient relative humdidity over ice / %
+    :param RHice_amb: ambient relative humidity over ice / %
     :type RHice_amb: np.array of shape (nr_samples, 1)
     
     :param numberptc: number concentration of aerosol population / m^-3
@@ -399,6 +423,14 @@ def NumberIceParticles_SingleAerosolPopulation(Temp_amb, pr_amb, RHice_amb, numb
             "(radius_exit, speed_jet_exit, speed_aircraft)."
         )
     
+    # shape check for optional inputs that may be scalars or per-sample arrays
+    nr_samples = np.shape(Temp_amb)[0]
+    for name, value in (("radius_exit", radius_exit), ("speed_jet_exit", speed_jet_exit),
+                        ("speed_aircraft", speed_aircraft),
+                        ("fuel_consumption_tot", fuel_consumption_tot),
+                        ("effi", effi), ("nr_engines", nr_engines)):
+        _check_optional_input_shape(name, value, nr_samples)
+
     # switches for the sub-region definitions (Appendix A, Fig. A1) 
     homFreezingTemp_upperLim = 235        # above 235 K no ice crystals form
     switch_rad_dry_lowerLim = 10e-9       # 10 nm (lower limit ReducedNet)
@@ -519,7 +551,7 @@ def NumberIceParticles_MultipleAerosolPopulations(Temp_amb, pr_amb, RHice_amb, n
        - speed_jet_exit
        - speed_aircraft
     2. Fuel-consumption mode:
-       - fuel_consumption
+       - fuel_consumption_tot
     Do not provide both modes at the same time.
     
     :param Temp_amb: ambient temperature / K
