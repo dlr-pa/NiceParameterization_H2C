@@ -126,23 +126,23 @@ def HybridCoordinates_ref(Y_crit=1e10, alpha=5):
 path_ref = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'WeightsAndScales') + os.sep
 
 # ReducedNet 
-weights_HL_redParams, bias_HL_redParams = read_weights(path_ref + 'weights_HiddenLayer_redParams.dat')
-weights_OL_redParams, bias_OL_redParams = read_weights(path_ref + 'weights_OutputLayer_redParams.dat')
-mean_input_redParams, std_input_redParams = read_scales(path_ref + 'scales_Input_redParams.dat')
-Y_crit_redParams, alpha_redParams = read_scaleParams(path_ref + 'scaleParams_redParams.dat')
+weights_HL_redParams, bias_HL_redParams = read_weights(path_ref + 'ReducedNet/weights_HiddenLayer_redParams.dat')
+weights_OL_redParams, bias_OL_redParams = read_weights(path_ref + 'ReducedNet/weights_OutputLayer_redParams.dat')
+mean_input_redParams, std_input_redParams = read_scales(path_ref + 'ReducedNet/scales_Input_redParams.dat')
+Y_crit_redParams, alpha_redParams = read_scaleParams(path_ref + 'ReducedNet/scaleParams_redParams.dat')
 Y_ref_redParams, Y_trans_ref_redParams = HybridCoordinates_ref(Y_crit=Y_crit_redParams, alpha=alpha_redParams)
 
 # FullNet
-weights_HL_allParams, bias_HL_allParams = read_weights(path_ref + 'weights_HiddenLayer_allParams.dat')
-weights_OL_allParams, bias_OL_allParams = read_weights(path_ref + 'weights_OutputLayer_allParams.dat')
-mean_input_allParams, std_input_allParams = read_scales(path_ref + 'scales_Input_allParams.dat')
-Y_crit_allParams, alpha_allParams = read_scaleParams(path_ref + 'scaleParams_allParams.dat')
+weights_HL_allParams, bias_HL_allParams = read_weights(path_ref + 'FullNet/weights_HiddenLayer_allParams.dat')
+weights_OL_allParams, bias_OL_allParams = read_weights(path_ref + 'FullNet/weights_OutputLayer_allParams.dat')
+mean_input_allParams, std_input_allParams = read_scales(path_ref + 'FullNet/scales_Input_allParams.dat')
+Y_crit_allParams, alpha_allParams = read_scaleParams(path_ref + 'FullNet/scaleParams_allParams.dat')
 Y_ref_allParams, Y_trans_ref_allParams = HybridCoordinates_ref(Y_crit=Y_crit_allParams, alpha=alpha_allParams)
 
 # ClassificationNet
-weights_HL_classification, bias_HL_classification = read_weights(path_ref + 'weights_HiddenLayer_classification.dat')
-weights_OL_classification, bias_OL_classification = read_weights(path_ref + 'weights_OutputLayer_classification.dat')
-mean_input_classification, std_input_classification = read_scales(path_ref + 'scales_Input_classification.dat')
+weights_HL_classification, bias_HL_classification = read_weights(path_ref + 'ClassificationNet/weights_HiddenLayer_classification.dat')
+weights_OL_classification, bias_OL_classification = read_weights(path_ref + 'ClassificationNet/weights_OutputLayer_classification.dat')
+mean_input_classification, std_input_classification = read_scales(path_ref + 'ClassificationNet/scales_Input_classification.dat')
 
 
 def NumberIceParticles_BASE(X):

@@ -13,7 +13,11 @@ Two scripts are provided:
 - `NiceParameterization.py` - the parameterization implementation following the cookbook described in Appendix A of the manuscript.
 - `ExampleUses.py` - illustrative example runs that exercise the parameterization across different scenarios. The purpose of each example is stated in inline comments.
 
-The trained weights and scaling parameters used by the networks are stored in the `WeightsAndScales/` directory, next to the code.
+The trained weights and scaling parameters are stored in the `WeightsAndScales/` directory, next to the code, with one subfolder per network:
+
+- `ReducedNet/` - reduced network (three inputs)
+- `FullNet/` - full network (six inputs)
+- `ClassificationNet/` - classification network (six inputs, no hybrid-coordinate scale parameters)
 
 ## Prerequisites
 

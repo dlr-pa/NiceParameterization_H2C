@@ -67,11 +67,14 @@ def test_read_scaleParams_returns_ycrit_and_alpha(tmp_path):
 # All shipped parameter files load with consistent shapes
 # ---------------------------------------------------------------------------
 
-@pytest.mark.parametrize("suffix, n_inputs", [("redParams", 3), ("allParams", 6)])
-def test_shipped_regression_networks_have_consistent_shapes(suffix, n_inputs):
-    weights_HL, bias_HL = nice.read_weights(WEIGHTS_DIR + f"weights_HiddenLayer_{suffix}.dat")
-    weights_OL, bias_OL = nice.read_weights(WEIGHTS_DIR + f"weights_OutputLayer_{suffix}.dat")
-    mean, std = nice.read_scales(WEIGHTS_DIR + f"scales_Input_{suffix}.dat")
+@pytest.mark.parametrize("folder, suffix, n_inputs", [
+    ("ReducedNet", "redParams", 3),
+    ("FullNet", "allParams", 6),
+])
+def test_shipped_regression_networks_have_consistent_shapes(folder, suffix, n_inputs):
+    weights_HL, bias_HL = nice.read_weights(WEIGHTS_DIR + f"{folder}/weights_HiddenLayer_{suffix}.dat")
+    weights_OL, bias_OL = nice.read_weights(WEIGHTS_DIR + f"{folder}/weights_OutputLayer_{suffix}.dat")
+    mean, std = nice.read_scales(WEIGHTS_DIR + f"{folder}/scales_Input_{suffix}.dat")
 
     n_hidden = weights_HL.shape[1]
     assert weights_HL.shape[0] == n_inputs
@@ -85,8 +88,8 @@ def test_shipped_regression_networks_have_consistent_shapes(suffix, n_inputs):
 
 
 def test_shipped_classification_network_has_six_inputs():
-    weights_HL, _ = nice.read_weights(WEIGHTS_DIR + "weights_HiddenLayer_classification.dat")
-    mean, std = nice.read_scales(WEIGHTS_DIR + "scales_Input_classification.dat")
+    weights_HL, _ = nice.read_weights(WEIGHTS_DIR + "ClassificationNet/weights_HiddenLayer_classification.dat")
+    mean, std = nice.read_scales(WEIGHTS_DIR + "ClassificationNet/scales_Input_classification.dat")
     assert weights_HL.shape[0] == 6
     assert mean.shape == (1, 6)
     assert std.shape == (1, 6)
