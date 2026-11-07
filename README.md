@@ -18,7 +18,17 @@ The trained weights and scaling parameters used by the networks are stored in th
 ## Prerequisites
 
 - Python 3
-- NumPy
+- NumPy (see `requirements.txt`)
+
+## Installation
+
+Install the dependencies with pip:
+
+    pip install -r requirements.txt
+
+Or, with `uv`:
+
+    uv pip install -r requirements.txt
 
 ## Usage
 
@@ -26,7 +36,7 @@ Run the examples in `ExampleUses.py` directly:
 
     python ExampleUses.py
 
-The purpose of each example and its expected output are given in the comments within that script.
+Each example prints its results and checks them against the documented values; the script stops with an error if a result differs by more than 1 %. The purpose of each example is given in the comments within that script.
 
 ## License
 
