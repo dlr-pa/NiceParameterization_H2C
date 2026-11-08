@@ -27,6 +27,8 @@ def check_against_documented(label, result, expected):
 #   216.65 K  -> ReducedNet can be applied as alternative (Ta <= 225 K AND 10 nm <= rd <= 100 nm)
 # -----------------------------------------------------------------------------
 
+# Default inputs shared by the examples below. Example 5 overrides
+# numberptc, hygrosc and rad_dry with its own multi-population values.
 # shape: (nr_samples, 1)
 Temp_amb = np.array([234.85, 229.65, 221.85, 216.65]).reshape(-1, 1) # K, ambient temperature
 pr_amb = np.array([34581, 30742, 25636, 22632]).reshape(-1, 1) # Pa, ambient pressure
