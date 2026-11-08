@@ -432,26 +432,26 @@ def NumberIceParticles_SingleAerosolPopulation(Temp_amb, pr_amb, RHice_amb, numb
         _check_optional_input_shape(name, value, nr_samples)
 
     # switches for the sub-region definitions (Appendix A, Fig. A1) 
-    homFreezingTemp_upperLim = 235        # above 235 K no ice crystals form
-    switch_rad_dry_lowerLim = 10e-9       # 10 nm (lower limit ReducedNet)
-    switch_rad_dry_upperLim = 100e-9      # 100 nm (upper limit ReducedNet)
-    switch_Temp_amb = 225                 # switch between reduced and full net
-    switch_Temp_amb_classification = 230  # for classification net application
+    homFreezingTemp_upperLim = 235        # K, above 235 K no ice crystals form
+    switch_rad_dry_lowerLim = 10e-9       # m, 10 nm (lower limit ReducedNet)
+    switch_rad_dry_upperLim = 100e-9      # m, 100 nm (upper limit ReducedNet)
+    switch_Temp_amb = 225                 # K, switch between reduced and full net
+    switch_Temp_amb_classification = 230  # K, for classification net application
     
     # reference values (Table 1)
-    effi_ref = 0.4
-    speed_jet_exit_ref = 230 
-    speed_aircraft_ref = 250 
+    effi_ref = 0.4                           # dimensionless
+    speed_jet_exit_ref = 230                 # m s^-1
+    speed_aircraft_ref = 250                 # m s^-1
     speed_tot_exit_ref =  speed_jet_exit_ref +  speed_aircraft_ref
-    radius_exit_ref = 0.5 
+    radius_exit_ref = 0.5                    # m
   
     # scaling factors
     if fuel_given:
         # reference fuel consumption after Eq.(10) in Bier et al. (2024)
-        Texit_ref = 580  
-        heat = 120e6  
-        heatcap_cp_dryair = 1.020e3
-        const_gas_dryair = 287
+        Texit_ref = 580                      # K
+        heat = 120e6                         # J kg^-1, heat of combustion
+        heatcap_cp_dryair = 1.020e3          # J kg^-1 K^-1
+        const_gas_dryair = 287               # J kg^-1 K^-1
 
         constant = (
             np.pi * radius_exit_ref**2 / const_gas_dryair / Texit_ref
@@ -467,7 +467,7 @@ def NumberIceParticles_SingleAerosolPopulation(Temp_amb, pr_amb, RHice_amb, numb
 
         # approximate scaling (Eq. 22)
         s_E_hat = np.sqrt(fuel_consumption * effi / (fuel_consumption_ref * effi_ref))
-        s_dil = 1
+        s_dil = 1                            # dimensionless
         
     else:
         # Geometry/velocity mode (Eqs. 18a-18d)
