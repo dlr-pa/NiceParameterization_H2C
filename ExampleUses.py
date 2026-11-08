@@ -11,11 +11,12 @@ from NiceParameterization import (NumberIceParticles_SingleAerosolPopulation,
 
 def check_against_documented(label, result, expected):
     """
-    Assert that the computed values match the documented output of an example.
-    The documented values have three significant figures, so a relative tolerance
-    of 1 % is used: it allows for the rounding and still catches real changes.
+    Assert that the computed values match the expected values of an example.
+    The expected values are this code's results with five significant figures.
+    They agree with the documented values (three significant figures) when rounded.
+    The relative tolerance is 1e-4 (0.01 %).
     """
-    np.testing.assert_allclose(np.ravel(result), expected, rtol=1e-2, atol=0, err_msg=label)
+    np.testing.assert_allclose(np.ravel(result), expected, rtol=1e-4, atol=0, err_msg=label)
 
 # -----------------------------------------------------------------------------
 # Common setup: four standard-atmosphere (ISA) conditions at different
@@ -62,7 +63,7 @@ Nice_reference_geom = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 1 (reference engine, geometry/speed mode, only FullNet):",
       [f"{v:.2e}" for v in Nice_reference_geom.flatten()])
-check_against_documented("Example 1", Nice_reference_geom, [0.0, 3.44e11, 5.05e11, 6.94e11])
+check_against_documented("Example 1", Nice_reference_geom, [0.0, 3.4363e+11, 5.0546e+11, 6.9361e+11])
 
 
 # =============================================================================
@@ -82,7 +83,7 @@ Nice_reference_fuel = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 2 (reference engine, fuel-consumption mode, only FullNet):",
       [f"{v:.2e}" for v in Nice_reference_fuel.flatten()])
-check_against_documented("Example 2", Nice_reference_fuel, [0.0, 3.44e11, 5.05e11, 6.94e11])
+check_against_documented("Example 2", Nice_reference_fuel, [0.0, 3.4363e+11, 5.0546e+11, 6.9361e+11])
 
 
 # =============================================================================
@@ -102,7 +103,7 @@ print("Example 3 (reference engine, ReducedNet instead of FullNet):",
       [f"{v:.2e}" for v in Nice_reduced_net.flatten()])
 # Differs from Examples 1 and 2 because FullNet and ReducedNet have different
 # fitting errors.
-check_against_documented("Example 3", Nice_reduced_net, [0.0, 3.44e11, 5.11e11, 7.34e11])
+check_against_documented("Example 3", Nice_reduced_net, [0.0, 3.4363e+11, 5.1075e+11, 7.3435e+11])
 
 
 # =============================================================================
@@ -121,7 +122,7 @@ Nice_small_engine_fuel = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 4a (small engine, fuel-consumption mode):",
       [f"{v:.2e}" for v in Nice_small_engine_fuel.flatten()])
-check_against_documented("Example 4a", Nice_small_engine_fuel, [0.0, 8.59e10, 1.26e11, 1.73e11])
+check_against_documented("Example 4a", Nice_small_engine_fuel, [0.0, 8.5908e+10, 1.2636e+11, 1.7340e+11])
 
 
 # =============================================================================
@@ -140,7 +141,7 @@ Nice_small_engine_geom = NumberIceParticles_SingleAerosolPopulation(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 4b (small engine, geometry/speed mode):",
       [f"{v:.2e}" for v in Nice_small_engine_geom.flatten()])
-check_against_documented("Example 4b", Nice_small_engine_geom, [0.0, 1.18e11, 2.01e11, 2.94e11])
+check_against_documented("Example 4b", Nice_small_engine_geom, [0.0, 1.1817e+11, 2.0070e+11, 2.9368e+11])
 
 
 # =============================================================================
@@ -163,4 +164,4 @@ Nice_multi_population = NumberIceParticles_MultipleAerosolPopulations(
     effi=effi, nr_engines=nr_engines, use_redNetwork=False)
 print("Example 5 (three populations):",
       [f"{v:.2e}" for v in Nice_multi_population.flatten()])
-check_against_documented("Example 5", Nice_multi_population, [0.0, 2.15e11, 4.14e11, 5.94e11])
+check_against_documented("Example 5", Nice_multi_population, [0.0, 2.1458e+11, 4.1431e+11, 5.9368e+11])
