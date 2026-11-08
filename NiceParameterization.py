@@ -516,7 +516,7 @@ def NumberIceParticles_SingleAerosolPopulation(Temp_amb, pr_amb, RHice_amb, numb
         Y[mask_redNet, :] = Y_redNet
         
         # FullNet for the complementary subspace and everywhere where ice crystals form
-        mask_fullNet = ((X[:,5]<switch_rad_dry_lowerLim) | (X[:,5]>switch_rad_dry_upperLim) | (X[:,0]>switch_Temp_amb)) & (Y.flatten()==1)
+        mask_fullNet = (~mask_redNet) & (Y.flatten()==1)
         X_fullNet = X[mask_fullNet, :]
         Y_fullNet = NumberIceParticles_BASE(X_fullNet)
         Y[mask_fullNet, :] = Y_fullNet
