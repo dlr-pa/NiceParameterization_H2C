@@ -2,22 +2,20 @@
 
 ## Description
 
-Python implementation of the neural-network-based parameterization of ice crystal number for contrails of hydrogen-combustion aircraft.
+Python implementation of a neural-network-based parameterization of ice crystal number for contrails of hydrogen-combustion aircraft.
 
 Based on: Zink et al., 2026: "Contrail formation for aircraft with hydrogen combustion - Part 3: A neural-network-based parameterization of ice crystal number"
 
-The parameterization uses ambient conditions (temperature, pressure, humidity), ambient aerosol properties (number concentration, size, hygroscopicity) and aircraft-related parameters (overall efficiency of propulsion, core-exit radius, jet and aircraft speed, fuel consumption, number of engines) and returns the number of ice crystals formed per meter of flight path. The implementation reproduces the logic described in Appendix A of the manuscript.
+All references (equations, tables) refer to this publication.
+
+The parameterization uses ambient conditions (temperature, pressure, humidity), ambient aerosol properties (number concentration, size, hygroscopicity) and aircraft-related parameters (overall efficiency of propulsion, core-exit radius, jet and aircraft speed, fuel consumption, number of engines) and returns the number of ice crystals formed per meter of flight path after the formation phase. The implementation reproduces the logic described in Appendix A of the manuscript.
 
 Two scripts are provided:
 
 - `NiceParameterization.py` - the parameterization implementation following the cookbook described in Appendix A of the manuscript.
 - `ExampleUses.py` - illustrative example runs that exercise the parameterization across different scenarios. The purpose of each example is stated in inline comments.
 
-The trained weights and scaling parameters are stored in the `WeightsAndScales/` directory, next to the code, with one subfolder per network:
-
-- `ReducedNet/` - reduced network (three inputs)
-- `FullNet/` - full network (six inputs)
-- `ClassificationNet/` - classification network (six inputs, no hybrid-coordinate scale parameters)
+The trained weights and scaling parameters are stored in the `WeightsAndScales/` directory, next to the code, with one subfolder per network (`ReducedNet/`, `FullNet/`, `ClassificationNet/`).
 
 ## Prerequisites
 
