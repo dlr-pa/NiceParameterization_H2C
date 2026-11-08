@@ -52,7 +52,7 @@ The purpose of each example is given in the comments within that script.
 - `NumberIceParticles_SingleAerosolPopulation`: one aerosol population.
 - `NumberIceParticles_MultipleAerosolPopulations`: several aerosol populations, combined as a weighted mean.
 
-Both return the number of ice crystals per meter of flight path for the whole aircraft.
+Both return the number of ice crystals per meter of flight path for the whole aircraft. Both take the inputs described in the [Inputs](#inputs) section.
 
 ## Inputs
 
