@@ -259,7 +259,7 @@ def Classification(X):
     output = nodes_activated.dot(weights_OL) + bias_OL
     
     # transform probabilistic output into binary classification (Eq. 13)
-    # Because sigma(y) >= 0.5 <=> y >= 0, we can threshold the pre-activation
+    # Because sigma(y) >= 0.5 holds exactly when y >= 0, we can threshold the pre-activation
     # a' directly at 0 instead of applying the sigmoid then comparing to 0.5.
     # Equivalent to Eq. 13, and numerically more robust.
     Y = np.where(output<0, 0, 1)
