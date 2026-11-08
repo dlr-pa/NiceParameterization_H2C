@@ -24,12 +24,19 @@ The trained weights and scaling parameters are stored in the `WeightsAndScales/`
 
 ## Installation
 
-Install the dependencies with pip:
+It is recommended to install the dependencies into a virtual environment, so they do not interfere with other Python projects. Create one in the project folder and activate it:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+
+Then install the dependencies with pip:
 
     pip install -r requirements.txt
 
-Or, with `uv`:
+Or, with `uv`, which can also create the environment:
 
+    uv venv
+    source .venv/bin/activate
     uv pip install -r requirements.txt
 
 ## Usage
