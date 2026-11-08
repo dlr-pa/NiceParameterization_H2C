@@ -13,7 +13,7 @@ def check_against_documented(label, result, expected):
     """
     Assert that the computed values match the expected values of an example.
     The expected values are this code's results with five significant figures.
-    They agree with the documented values (three significant figures) when rounded.
+    They are regression values of this implementation, and serve to detect unintended changes.
     The relative tolerance is 1e-4 (0.01 %).
     """
     np.testing.assert_allclose(np.ravel(result), expected, rtol=1e-4, atol=0, err_msg=label)
@@ -22,10 +22,10 @@ def check_against_documented(label, result, expected):
 # Common setup: four standard-atmosphere (ISA) conditions at different
 # flight levels. They were chosen so that every decision branch of the
 # flow chart (Fig. A1) is exercised:
-#   234.85 K  -> ClassificationNet is called (230 K < Ta <= 235 K)
-#   229.65 K  -> only FullNet is applied (Ta > 225 K)
-#   221.85 K  -> ReducedNet can be applied as alternative (Ta <= 225 K AND 10 nm <= rd <= 100 nm)
-#   216.65 K  -> ReducedNet can be applied as alternative (Ta <= 225 K AND 10 nm <= rd <= 100 nm)
+#   234.85 K  -> ClassificationNet is called (230 K <= Temp_amb <= 235 K)
+#   229.65 K  -> only FullNet is applied (Temp_amb > 225 K)
+#   221.85 K  -> ReducedNet can be applied as alternative (Temp_amb <= 225 K AND 10 nm <= rd <= 100 nm)
+#   216.65 K  -> ReducedNet can be applied as alternative (Temp_amb <= 225 K AND 10 nm <= rd <= 100 nm)
 # -----------------------------------------------------------------------------
 
 # Default inputs shared by the examples below. Example 5 overrides
@@ -92,7 +92,7 @@ check_against_documented("Example 2", Nice_reference_fuel, [0.0, 3.4363e+11, 5.0
 # Purpose: demonstrate the effect of choosing the reduced network. The
 #   ReducedNet uses only three inputs (ambient temperature, pressure, aerosol
 #   number concentration) and is only valid for
-#   Ta <= 225 K and 10 nm <= rd <= 100 nm (Appendix A, Fig. A1).
+#   Temp_amb <= 225 K and 10 nm <= rd <= 100 nm (Appendix A, Fig. A1).
 #   For the two low temperatures (221.85 K, 216.65 K) it is used.
 Nice_reduced_net = NumberIceParticles_SingleAerosolPopulation(
     Temp_amb, pr_amb, RHice_amb, numberptc, hygrosc, rad_dry,

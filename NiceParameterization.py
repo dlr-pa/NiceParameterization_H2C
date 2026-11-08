@@ -219,7 +219,7 @@ def NumberIceParticles_BASE(X):
 
 def Classification(X):
     '''
-    For temperatures above 230 K we use a binary classification network to predict if
+    For temperatures from 230 K to 235 K we use a binary classification network to predict if
     ice crystals form (class 1) or not (class 0).
     :param X: input matrix (nr_samples, n_inputs)
     :type X: np.ndarray
@@ -271,6 +271,10 @@ def Classification(X):
 def check_extrapolation(Temp_amb, pr_amb, RHice_amb, numberptc, hygrosc, rad_dry):
     """
     Check for extrapolation. Warns if an input variable lies outside the validity range of the trained networks.
+    Called internally with the values the networks receive: the pressure adjusted for the propulsion
+    efficiency (Eq. 17) and the scaled total aerosol number concentration (Eq. 19). No separate check
+    for efficiency is needed, as it enters the networks only through the adjusted pressure.
+    Only the lower temperature limit is checked; ambient temperatures above 235 K give zero ice crystals.
     """
     
     # Flatten the input arrays to ensure they have shape (nr_samples,)
@@ -509,7 +513,7 @@ def NumberIceParticles_SingleAerosolPopulation(Temp_amb, pr_amb, RHice_amb, numb
     
     if use_redNetwork:
         # ReducedNet for radii between [10, 100] nm and temperatures below 225 K
-        # (only uses inputs Ta, pa, naer)
+        # (only uses inputs Temp_amb, pa, naer)
         mask_redNet = (X[:,5]>=switch_rad_dry_lowerLim) & (X[:,5]<=switch_rad_dry_upperLim) & (X[:,0]<=switch_Temp_amb)
         X_redNet = X[mask_redNet][:, [0, 1, 3]]
         Y_redNet = NumberIceParticles_BASE(X_redNet)
