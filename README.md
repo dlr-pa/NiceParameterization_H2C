@@ -20,24 +20,13 @@ The trained weights and scaling parameters are stored in the `WeightsAndScales/`
 ## Prerequisites
 
 - Python 3
-- NumPy (see `requirements.txt`)
+- NumPy
 
 ## Installation
 
-It is recommended to install the dependencies into a virtual environment, so they do not interfere with other Python projects. Create one in the project folder and activate it:
+Make sure `numpy` is installed. If not, run:
 
-    python3 -m venv .venv
-    source .venv/bin/activate
-
-Then install the dependencies with pip:
-
-    pip install -r requirements.txt
-
-Or, with `uv`, which can also create the environment:
-
-    uv venv
-    source .venv/bin/activate
-    uv pip install -r requirements.txt
+    pip install numpy
 
 ## Functions
 
