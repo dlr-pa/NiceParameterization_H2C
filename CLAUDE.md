@@ -5,7 +5,7 @@ Guidance for working in this repository. For project overview, installation and 
 ## Layout (non-obvious points)
 
 - `WeightsAndScales/` has one subfolder per network: `ReducedNet/`, `FullNet/`, `ClassificationNet/`. File names keep their `_redParams`, `_allParams` and `_classification` suffixes.
-- `tests/` is public. The README documents it under Installation ("Running the tests"); keep that section in sync if its usage changes.
+- `tests/` holds the pytest suite. The README describes how to run it under Installation ("Running the tests"); keep that section in sync if its usage changes.
 
 ## Conventions
 
@@ -18,10 +18,5 @@ Guidance for working in this repository. For project overview, installation and 
 
 ## Git
 
-- Commit only when asked. Do not push unless explicitly asked. `.claude/settings.json` denies `git push`, `git fetch` and `git pull`, so pushes need to be run by the user.
+- Commit only when asked. Do not push unless explicitly asked.
 - Commit messages end with the `Co-Authored-By` trailer for the model in use.
-
-## Status (as of 2026-11-12)
-
-- Local `main` is in sync with `origin/main` (`7a234b8`): no unpushed commits.
-- `tests/` is tracked in git and on `origin/main`. `requirements.txt` holds NumPy (runtime) and pytest (tests); the README installs both with `pip install -r requirements.txt`.
