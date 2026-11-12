@@ -24,9 +24,17 @@ The trained weights and scaling parameters are stored in the `WeightsAndScales/`
 
 ## Installation
 
-Make sure `numpy` is installed. If not, run:
+Make sure the dependencies are installed. If not, run:
 
-    pip install numpy
+    pip install -r requirements.txt
+
+This installs NumPy and pytest. pytest is only needed to run the tests.
+
+### Running the tests
+
+The tests in `tests/` verify the implementation and guard its outputs against unintended changes. From the repository root, run:
+
+    python3 -m pytest tests
 
 ## Functions
 
