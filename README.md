@@ -126,6 +126,8 @@ To call the parameterization from your own code, use one of the two functions de
 
 ## License
 
+The source code is licensed under Apache 2.0 (see LICENSE file on top level). The data is licensed under CC-BY-4.0 (see LICENSE file in the subfolder WeightsAndScales).
+
 ## Support
 
 For questions or issues, please contact the corresponding author (josef.zink@dlr.de).
