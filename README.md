@@ -1,5 +1,7 @@
 # NiceParameterization_H2C
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24585314.svg)](https://doi.org/10.5281/zenodo.24585313)
+
 ## Description
 
 Python implementation of a neural-network-based parameterization of ice crystal number for contrails of hydrogen-combustion aircraft.
