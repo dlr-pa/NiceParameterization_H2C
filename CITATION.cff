@@ -11,13 +11,8 @@ authors:
     affiliation: German Aerospace Center (DLR)
     orcid: 'https://orcid.org/0009-0003-4874-8501'
 abstract: >-
-  NiceParameterization_H2C provides a parameterization of
-  the number of ice crystals formed in contrails from
-  hydrogen-combustion aircraft. The parameterization is
-  described in detail in the accepted manuscript: Zink et
-  al., 2026, “Contrail formation for aircraft with hydrogen
-  combustion – Part 3: A neural-network-based
-  parameterization of ice crystal number.”
+  NiceParameterization_H2C provides a parameterization of the number of ice crystals formed in contrails from hydrogen-combustion aircraft. The parameterization is described in detail in the publication
+  Zink, J., Weiß-Rehm, C., Unterstrasser, S., and Burkhardt, U.: Contrail formation for aircraft with hydrogen combustion – Part 3: A neural-network-based parameterization of ice crystal number, Atmos. Chem. Phys., 26, 17113–17131, https://doi.org/10.5194/acp-26-17113-2026, 2026
 keywords:
   - contrail formation
   - hydrogen combustion
